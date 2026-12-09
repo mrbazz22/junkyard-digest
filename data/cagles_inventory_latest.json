@@ -1,35 +1,43 @@
 {
   "vehicles": [
     {
-      "year": "2012",
-      "make": "CHEVROLET",
-      "model": "TRAVERSE",
-      "yard_row": "48",
-      "arrival_date": "11/19/2026",
+      "year": "2004",
+      "make": "ACURA",
+      "model": "TL",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2006",
+      "year": "2000",
+      "make": "BUICK",
+      "model": "PARK AVENUE",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2015",
+      "make": "CHEVROLET",
+      "model": "CRUZE",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2015",
+      "make": "CHEVROLET",
+      "model": "SONIC",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2010",
       "make": "CHEVROLET",
       "model": "EQUINOX",
-      "yard_row": "48",
-      "arrival_date": "11/20/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2002",
-      "make": "CHEVROLET",
-      "model": "TAHOE",
-      "yard_row": "1",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2008",
-      "make": "CHEVROLET",
-      "model": "SILVERADO",
-      "yard_row": "5",
-      "arrival_date": "12/01/2026",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
@@ -41,97 +49,73 @@
       "yard": "Cagle's"
     },
     {
-      "year": "2006",
-      "make": "CHRYSLER",
-      "model": "PACIFICA",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "year": "2008",
+      "make": "CHEVROLET",
+      "model": "HHR",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2011",
-      "make": "CHRYSLER",
-      "model": "200",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "year": "2008",
+      "make": "CHEVROLET",
+      "model": "SILVERADO",
+      "yard_row": "5",
+      "arrival_date": "12/01/2026",
       "yard": "Cagle's"
     },
     {
       "year": "2012",
-      "make": "DODGE",
-      "model": "JOURNEY",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "make": "CHEVROLET",
+      "model": "IMPALA",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2014",
+      "year": "2013",
       "make": "DODGE",
-      "model": "GRAND CARAVAN",
+      "model": "DART",
       "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2004",
-      "make": "DODGE",
-      "model": "NEON",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2006",
+      "year": "2000",
       "make": "DODGE",
       "model": "DAKOTA",
       "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2009",
+      "year": "2002",
       "make": "DODGE",
       "model": "DAKOTA",
       "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
       "year": "2001",
       "make": "FORD",
-      "model": "ESCORT",
-      "yard_row": "13",
-      "arrival_date": "11/19/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2013",
-      "make": "FORD",
-      "model": "FOCUS",
-      "yard_row": "16",
-      "arrival_date": "12/01/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2011",
-      "make": "FORD",
-      "model": "FUSION",
-      "yard_row": "16",
-      "arrival_date": "12/01/2026",
+      "model": "F-150",
+      "yard_row": "4",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
       "year": "2006",
       "make": "FORD",
-      "model": "EXPEDITION",
-      "yard_row": "5",
-      "arrival_date": "11/21/2026",
+      "model": "FUSION",
+      "yard_row": "16",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2013",
+      "year": "1998",
       "make": "FORD",
-      "model": "EXPLORER",
+      "model": "ESCORT",
       "yard_row": "16",
       "arrival_date": "12/01/2026",
       "yard": "Cagle's"
@@ -161,17 +145,49 @@
       "yard": "Cagle's"
     },
     {
-      "year": "1998",
+      "year": "2008",
       "make": "FORD",
-      "model": "ESCORT",
+      "model": "EDGE",
       "yard_row": "16",
       "arrival_date": "12/01/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2008",
+      "year": "2013",
       "make": "FORD",
-      "model": "EDGE",
+      "model": "FOCUS",
+      "yard_row": "16",
+      "arrival_date": "12/01/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2012",
+      "make": "FORD",
+      "model": "FUSION",
+      "yard_row": "16",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2015",
+      "make": "FORD",
+      "model": "FUSION",
+      "yard_row": "16",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2013",
+      "make": "FORD",
+      "model": "EXPLORER",
+      "yard_row": "16",
+      "arrival_date": "12/01/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2011",
+      "make": "FORD",
+      "model": "FUSION",
       "yard_row": "16",
       "arrival_date": "12/01/2026",
       "yard": "Cagle's"
@@ -193,67 +209,51 @@
       "yard": "Cagle's"
     },
     {
+      "year": "1999",
+      "make": "HONDA",
+      "model": "ACCORD",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2001",
+      "make": "HONDA",
+      "model": "ACCORD",
+      "yard_row": "32",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
       "year": "2008",
       "make": "HONDA",
-      "model": "ACCORD",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
+      "model": "FIT",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2005",
-      "make": "HONDA",
-      "model": "CIVIC",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2007",
+      "year": "2000",
       "make": "HONDA",
       "model": "ACCORD",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2012",
+      "year": "2011",
+      "make": "HONDA",
+      "model": "CR-V",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2006",
       "make": "HYUNDAI",
-      "model": "SANTA FE",
+      "model": "AZERA",
       "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2012",
-      "make": "HYUNDAI",
-      "model": "VELOSTER",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2012",
-      "make": "JEEP",
-      "model": "PATRIOT",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2004",
-      "make": "JEEP",
-      "model": "GRAND CHEROKEE",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2017",
-      "make": "JEEP",
-      "model": "PATRIOT",
-      "yard_row": "57",
-      "arrival_date": "11/21/2026",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
@@ -265,6 +265,22 @@
       "yard": "Cagle's"
     },
     {
+      "year": "2011",
+      "make": "KIA",
+      "model": "SPORTAGE",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2011",
+      "make": "MERCEDES-BENZ",
+      "model": "C 300",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
       "year": "2009",
       "make": "MITSUBISHI",
       "model": "OUTLANDER",
@@ -273,11 +289,35 @@
       "yard": "Cagle's"
     },
     {
-      "year": "2015",
+      "year": "2005",
+      "make": "MITSUBISHI",
+      "model": "ECLIPSE",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2014",
+      "make": "MITSUBISHI",
+      "model": "OUTLANDER",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2004",
       "make": "NISSAN",
-      "model": "ALTIMA",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
+      "model": "PATHFINDER",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2007",
+      "make": "NISSAN",
+      "model": "FRONTIER",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
@@ -289,19 +329,43 @@
       "yard": "Cagle's"
     },
     {
-      "year": "2010",
-      "make": "NISSAN",
-      "model": "VERSA",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
+      "year": "2006",
+      "make": "PONTIAC",
+      "model": "TORRENT",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
       "yard": "Cagle's"
     },
     {
-      "year": "2019",
-      "make": "NISSAN",
-      "model": "VERSA",
+      "year": "2000",
+      "make": "PONTIAC",
+      "model": "MONTANA",
+      "yard_row": "47",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "1998",
+      "make": "TOYOTA",
+      "model": "4RUNNER",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2007",
+      "make": "TOYOTA",
+      "model": "CAMRY",
+      "yard_row": "24",
+      "arrival_date": "12/08/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2007",
+      "make": "TOYOTA",
+      "model": "CAMRY",
       "yard_row": "32",
-      "arrival_date": "11/21/2026",
+      "arrival_date": "12/01/2026",
       "yard": "Cagle's"
     },
     {
@@ -327,39 +391,7 @@
       "yard_row": "32",
       "arrival_date": "12/01/2026",
       "yard": "Cagle's"
-    },
-    {
-      "year": "1996",
-      "make": "TOYOTA",
-      "model": "COROLLA",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2015",
-      "make": "TOYOTA",
-      "model": "CAMRY",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2007",
-      "make": "TOYOTA",
-      "model": "CAMRY",
-      "yard_row": "32",
-      "arrival_date": "12/01/2026",
-      "yard": "Cagle's"
-    },
-    {
-      "year": "2008",
-      "make": "VOLKSWAGEN",
-      "model": "JETTA",
-      "yard_row": "32",
-      "arrival_date": "11/21/2026",
-      "yard": "Cagle's"
     }
   ],
-  "scraped_at": "2026-12-02T04:15:07.164573"
+  "scraped_at": "2026-12-09T04:15:02.398659"
 }
