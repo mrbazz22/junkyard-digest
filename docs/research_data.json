@@ -5,7 +5,7 @@
     "total": 238,
     "active": 68,
     "stale": 170,
-    "new": 0,
+    "new": 10,
     "hv": 31,
     "avg_margin": 300.31,
     "best_margin": 1254.24,
@@ -51045,7 +51045,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -51283,7 +51283,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -51510,7 +51510,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -51726,7 +51726,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -51920,7 +51920,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -52158,7 +52158,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -52385,7 +52385,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -52623,7 +52623,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -52861,7 +52861,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     },
@@ -53099,7 +53099,7 @@
       },
       "is_stale": false,
       "last_seen_date": "2026-12-18",
-      "is_new": false,
+      "is_new": true,
       "is_hv": false,
       "days_stale": 0
     }

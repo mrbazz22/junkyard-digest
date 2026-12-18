@@ -1,7 +1,7 @@
 # 🚗 Junkyard Digest - Cagle's U Pull It
 **Date:** Friday, December 18, 2026
 **Yard data from:** 2026-12-18
-**Total vehicles:** 238 · **Active:** 68 · **Stale (⏰):** 170 · **New arrivals:** 0 · **High-value (HV):** 31
+**Total vehicles:** 238 · **Active:** 68 · **Stale (⏰):** 170 · **New arrivals:** 10 · **High-value (HV):** 31
 **Avg best margin:** $300 · **Top margin:** $1254
 **Total parts researched:** 4,437
 
@@ -24,9 +24,20 @@
 
 ---
 
-## 🆕 New Arrivals (0)
+## 🆕 New Arrivals (10)
 
-_No new arrivals in this run._
+| Vehicle | Row | Arrived | Best |
+|---------|-----|---------|------|
+| 2013 BUICK ENCLAVE | 53 | 12/17/2026 | $335 |
+| 2012 BUICK ENCLAVE | 53 | 12/17/2026 | $322 |
+| 2007 CHRYSLER PT CRUISER | 57 | 12/17/2026 | $294 |
+| 2004 CHEVROLET IMPALA | 53 | 12/17/2026 | $279 |
+| 2008 CHEVROLET MALIBU | 53 | 12/17/2026 | $262 |
+| 2015 DODGE JOURNEY | 57 | 12/17/2026 | $250 |
+| 2010 DODGE GRAND CARAVAN | 57 | 12/17/2026 | $244 |
+| 2008 CHRYSLER TOWN & COUNTRY | 57 | 12/17/2026 | $230 |
+| 2012 FORD FOCUS | 19 | 12/17/2026 | $209 |
+| 2011 NISSAN ALTIMA | 33 | 12/17/2026 | $154 |
 
 ## ⏰ Last Seen on Lot (170 vehicles)
 

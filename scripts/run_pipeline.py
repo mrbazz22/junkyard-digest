@@ -193,6 +193,9 @@ def transform_research_output():
 
     # enrich with is_new, is_hv flags
     ledger_path = DATA_DIR / "research_ledger.json"
+    prev_path = DATA_DIR / "research_ledger_prev.json"
+    if prev_path.exists():
+        ledger_path = prev_path
     ledger = {}
     if ledger_path.exists():
         try:
@@ -416,6 +419,12 @@ def main():
         publish(dry_run=args.dry_run)
         return 0
 
+    ledger_path = DATA_DIR / "research_ledger.json"
+    if not args.skip_research and ledger_path.exists():
+        # Snapshot the pre-run ledger so the transform step can tell what is truly NEW.
+        # research_fast_v4 marks every researched vehicle in the live ledger, so using the
+        # live ledger here would always report new=0.
+        shutil.copy(ledger_path, DATA_DIR / "research_ledger_prev.json")
     if not args.skip_scrape:
         scrape_cagles()
     if not args.skip_research:
