@@ -10,7 +10,7 @@ Changes from v3:
   • Digest sees both active + stale vehicles; stale get ⏰ LAST SEEN badge
 """
 
-import os, sys, json, time, base64, requests
+import os, sys, json, time, base64, re, requests
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -51,7 +51,7 @@ def get_token():
     print(f"Auth failed: {resp.status_code}", file=sys.stderr)
     return None
 
-def search_active(token, query):
+def search_active(token, query, vy=None, alias_re=None, part_re=None):
     url = f"{BROWSE_API}/item_summary/search"
     headers = {"Authorization": f"Bearer {token}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_US"}
     params = {"q": query, "limit": 20, "filter": "conditionIds:{3000|4000|5000}"}
@@ -64,7 +64,15 @@ def search_active(token, query):
         items = data.get("itemSummaries", [])
         if not items:
             return None
-        prices = [float(item["price"]["value"]) for item in items if item.get("price", {}).get("value")]
+        prices = []
+        for item in items:
+            title = item.get("title", "")
+            if vy is not None and not title_matches(title, int(vy), alias_re, part_re):
+                continue
+            try:
+                prices.append(float(item["price"]["value"]))
+            except Exception:
+                continue
         if not prices:
             return None
         prices.sort()
@@ -72,6 +80,90 @@ def search_active(token, query):
     except Exception as e:
         print(f"  Search error: {e}", file=sys.stderr)
         return None
+
+
+def _years_in(title):
+    return [int(y) for y in re.findall(r"(?<!\d)(19\d{2}|20\d{2})(?!\d)", title)]
+
+
+def model_alias_regex(model):
+    """Build a tolerant model regex: 'IS 350' -> is[ -]?350[a-z]*; 'F-150' -> f[ -]?150[a-z]*."""
+    norm = model.lower().replace("&", " ").replace("-", " ")
+    norm = re.sub(r"\band\b", " ", norm)
+    toks = [re.sub(r"[^a-z0-9]", "", t) for t in norm.split()]
+    toks = [t for t in toks if t]
+    if not toks:
+        return None
+    body = r"[\s\-]*".join(re.escape(t) for t in toks) + r"[a-z]*"
+    return re.compile(r"(?<![a-z0-9])" + body + r"(?![0-9])")
+
+
+def title_matches(title, vy, alias_re, part_re, require_year=False):
+    t = title.lower().replace("&", " ").replace("-", " ")
+    t = re.sub(r"\band\b", " ", t)
+    if part_re and not re.search(part_re, t):
+        return False
+    if alias_re and not alias_re.search(t):
+        return False
+    yrs = _years_in(t)
+    if yrs:
+        if not any(vy - 2 <= y <= vy + 2 for y in yrs):
+            return False
+    elif require_year:
+        return False
+    return True
+
+
+def search_wheel_active(token, v):
+    """Single OEM wheel comps x4, year+model validated, excludes caps/lugs/covers."""
+    q = f"{v['year']} {v['make']} {v['model']} OEM wheel rim"
+    url = f"{BROWSE_API}/item_summary/search"
+    headers = {"Authorization": f"Bearer {token}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_US"}
+    params = {"q": q, "limit": 20, "filter": "conditionIds:{3000|4000|5000}"}
+    bad = re.compile(r"center cap|hubcap|hub cap|lug nut|tpms|valve stem|\bbolt|spare|cover|emblem|logo|cap set", re.I)
+    try:
+        rate_limit()
+        resp = requests.get(url, headers=headers, params=params, timeout=20)
+        if resp.status_code != 200:
+            return None
+        items = resp.json().get("itemSummaries", [])
+        alias = model_alias_regex(v["model"])
+        vy = int(v["year"])
+        prices = []
+        for item in items:
+            title = item.get("title", "")
+            if bad.search(title):
+                continue
+            if not title_matches(title, vy, alias, r"\bwheel|\brim\b", require_year=True):
+                continue
+            try:
+                p = float(item["price"]["value"])
+            except Exception:
+                continue
+            if p >= 40:
+                prices.append(p)
+        if not prices:
+            return None
+        prices.sort()
+        single_med = prices[len(prices)//2]
+        prices4 = [p * 4 for p in prices]
+        return {"avg": round(sum(prices4)/len(prices4), 2), "median": round(single_med * 4, 2),
+                "min": prices[0] * 4, "max": prices[-1] * 4, "count": len(prices),
+                "single_median": single_med}
+    except Exception as e:
+        print(f"  Wheel search error: {e}", file=sys.stderr)
+        return None
+
+
+def search_part(token, v, part_name, config):
+    if part_name == "wheels alloy set":
+        return search_wheel_active(token, v)
+    q = config["template"].format(**v)
+    return search_active(
+        token, q, vy=int(v["year"]),
+        alias_re=model_alias_regex(v["model"]),
+        part_re=PART_TITLE_RE.get(part_name),
+    )
 
 # ── Scrape ──────────────────────────────────────────────────────────────────
 
@@ -100,10 +192,11 @@ def scrape_cagles():
         return []
 
 # ── Parts config ────────────────────────────────────────────────────────────
-# v4.1 — Updated 2026-10-07
-# • wheels alloy set: cost $60 → $240 (4 wheels @ $60/ea)
-# • Removed: fog lights, TPMS sensors, climate control, throttle body (low ROI)
-# • Added: starter motor, window regulator, ignition coil, blower motor
+# v4.2 — 2026-12-18
+# • title-validated comps (year + model + part) so wrong-generation parts don't inflate margins
+# • wheels use single OEM wheel median x4; cost $140/set (Cagle's $35/wheel)
+# • removed catalytic converter (yard does not sell) and generic turbocharger
+# • added engine, transmission, transfer case (the high-value heavy pulls)
 
 PARTS = {
     "instrument cluster":   {"cost": 25, "template": "{year} {make} {model} instrument cluster"},
@@ -126,6 +219,43 @@ PARTS = {
     "window regulator":     {"cost": 20, "template": "{year} {make} {model} window regulator"},
     "ignition coil":        {"cost": 15, "template": "{year} {make} {model} ignition coil"},
     "backup camera":        {"cost": 15, "template": "{year} {make} {model} backup camera OEM"},
+    "transmission":         {"cost": 200, "template": "{year} {make} {model} transmission"},
+    "engine":               {"cost": 300, "template": "{year} {make} {model} engine motor"},
+    "transfer case":        {"cost": 125, "template": "{year} {make} {model} transfer case"},
+    "headlight assembly":   {"cost": 50, "template": "{year} {make} {model} headlight assembly"},
+    "steering column":      {"cost": 40, "template": "{year} {make} {model} steering column"},
+    "liftgate motor":       {"cost": 25, "template": "{year} {make} {model} power liftgate motor"},
+    "rear DVD":             {"cost": 20, "template": "{year} {make} {model} rear DVD player"},
+}
+
+PART_TITLE_RE = {
+    "instrument cluster": r"instrument cluster|speedometer|gauge cluster|\bcluster\b",
+    "ECU": r"\becu\b|\becm\b|\bdme\b|engine computer|brain box|computer",
+    "ABS module": r"\babs\b|\bdsc\b|\bvdim\b",
+    "starter motor": r"starter",
+    "amplifier": r"\bamp\b|amplifier",
+    "BCM": r"\bbcm\b|body control",
+    "TCM": r"\btcm\b|transmission control",
+    "HID ballast": r"ballast|\bhid\b",
+    "blower motor": r"blower",
+    "fuel pump": r"fuel pump",
+    "seat control": r"seat control|seat module|seat switch",
+    "alternator": r"alternator",
+    "MAF sensor": r"\bmaf\b|mass air",
+    "radio nav": r"navigation|\bnav\b|\bradio\b|head unit|screen|display",
+    "A/C compressor": r"compressor",
+    "power steering pump": r"power steering|steering pump",
+    "wheels alloy set": r"\bwheel|\brim\b",
+    "window regulator": r"window regulator|window motor",
+    "ignition coil": r"ignition coil|\bcoil\b",
+    "backup camera": r"camera",
+    "transmission": r"transmission|transaxle",
+    "engine": r"\bengine\b|\bmotor\b",
+    "transfer case": r"transfer case",
+    "headlight assembly": r"headlight|head lamp|headlamp",
+    "steering column": r"steering column",
+    "liftgate motor": r"liftgate|lift gate|tailgate",
+    "rear DVD": r"\bdvd\b|rear entertainment",
 }
 
 MAKE_SCORES = {
@@ -263,7 +393,7 @@ def merge_archive(archive, fresh_vehicles, fresh_results_map):
 
 # ── Vehicle selection (same as v3) ───────────────────────────────────────
 
-def select_vehicles(vehicles, ledger, max_vehicles=50):
+def select_vehicles(vehicles, ledger, max_vehicles=80):
     """Select vehicles: new first, then backfill with 7+ day old"""
     new_arrivals = [v for v in vehicles if is_new_arrival(v, ledger)]
     existing = [v for v in vehicles if not is_new_arrival(v, ledger)]
@@ -324,13 +454,13 @@ def main():
     ledger = load_ledger()
     print(f"   📓 Ledger: {len(ledger)} previously researched")
 
-    top = select_vehicles(vehicles, ledger, max_vehicles=50)
+    top = select_vehicles(vehicles, ledger, max_vehicles=80)
     new_count = sum(1 for v in top if is_new_arrival(v, ledger))
     print(f"   🎯 {len(top)} selected ({new_count} new, {len(top) - new_count} existing)")
 
     # Research
     print(f"\n[5/6] Researching {len(top)} vehicles × {len(PARTS)} parts...")
-    print(f"   ⏱️  Estimated: ~{len(top) * len(PARTS) * 2 // 60} minutes")
+    print(f"   ⏱️  Estimated: ~{len(top) * len(PARTS) * 1.2 // 60} minutes")
     print(f"   Press Ctrl+C to cancel\n")
 
     fresh_results = {}   # vid → result dict
@@ -343,20 +473,20 @@ def main():
 
         part_data = {}
         for part_name, config in PARTS.items():
-            query = config["template"].format(**v)
-            stats = search_active(token, query)
+            stats = search_part(token, v, part_name, config)
             total_api_calls += 1
 
             if stats:
-                m = calc_margin(stats["avg"], config["cost"])
+                price = stats.get("median", stats["avg"])
+                m = calc_margin(price, config["cost"])
                 part_data[part_name] = {
                     "active": stats,
                     "yard_cost": config["cost"],
                     "est_margin": m
                 }
-                print(f"      {part_name:25s} avg ${stats['avg']:6.0f}  margin ${m:6.0f}")
+                print(f"      {part_name:25s} med ${price:6.0f} n={stats['count']:2d}  margin ${m:6.0f}")
             else:
-                print(f"      {part_name:25s} no data")
+                print(f"      {part_name:25s} no validated data")
 
         margins = {p: d["est_margin"] for p, d in part_data.items()}
         best = max(margins.values()) if margins else 0

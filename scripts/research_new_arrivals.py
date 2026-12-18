@@ -32,12 +32,12 @@ def main():
         print(f"\n[{i}/{len(missing)}] {v['year']} {v['make']} {v['model']} r{v['yard_row']}")
         parts = {}
         for pname, cfg in rf.PARTS.items():
-            q = cfg["template"].format(**v)
-            st = rf.search_active(token, q)
+            st = rf.search_part(token, v, pname, cfg)
             if st:
-                m = rf.calc_margin(st["avg"], cfg["cost"])
+                price = st.get("median", st["avg"])
+                m = rf.calc_margin(price, cfg["cost"])
                 parts[pname] = {"active": st, "yard_cost": cfg["cost"], "est_margin": m}
-                print(f"   {pname:22s} ${st['avg']:6.0f} n={st['count']:2d} margin ${m:.0f}")
+                print(f"   {pname:22s} ${price:6.0f} n={st['count']:2d} margin ${m:.0f}")
         margins = {p: d["est_margin"] for p, d in parts.items()}
         result = {
             "vehicle": v, "parts": parts,

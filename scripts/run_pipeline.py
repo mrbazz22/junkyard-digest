@@ -47,7 +47,7 @@ CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET") or EBAY_CRED["production"]["cert
 HV_THRESHOLD = 500           # best_margin ≥ $500 → HV badge
 STALE_THRESHOLD_DAYS = 56  # days since last_seen_date → ⏰ LAST SEEN badge
 SHOW_THRESHOLD = 50        # best_margin ≥ $50 → "$50+" filter
-MAX_VEHICLES = 50
+MAX_VEHICLES = 80
 
 
 def preflight_syntax_check(paths):
@@ -132,7 +132,7 @@ def scrape_cagles():
 
 def run_research():
     """[2/5] Run research_fast_v3.py with env vars set (long-running)"""
-    step("[2/5] Running eBay research (~36 min for 50 vehicles × 22 parts)...")
+    step("[2/5] Running title-validated eBay research (all active vehicles)...")
     if not CLIENT_SECRET:
         print("ERROR: EBAY_CLIENT_SECRET not set", file=sys.stderr)
         sys.exit(1)
