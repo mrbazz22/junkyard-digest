@@ -31,8 +31,8 @@ _last_call = 0
 def rate_limit():
     global _last_call
     elapsed = time.time() - _last_call
-    if elapsed < 2.0:
-        time.sleep(2.0 - elapsed)
+    if elapsed < 0.4:
+        time.sleep(0.4 - elapsed)
     _last_call = time.time()
 
 # ── Auth ────────────────────────────────────────────────────────────────────
@@ -116,15 +116,13 @@ PARTS = {
     "HID ballast":          {"cost": 20, "template": "{year} {make} {model} HID ballast"},
     "blower motor":         {"cost": 25, "template": "{year} {make} {model} blower motor HVAC"},
     "fuel pump":            {"cost": 20, "template": "{year} {make} {model} fuel pump"},
-    "turbocharger":         {"cost": 50, "template": "{year} {make} {model} turbocharger"},
     "seat control":         {"cost": 20, "template": "{year} {make} {model} seat control module"},
     "alternator":           {"cost": 25, "template": "{year} {make} {model} alternator"},
     "MAF sensor":           {"cost": 15, "template": "{year} {make} {model} MAF sensor"},
     "radio nav":            {"cost": 25, "template": "{year} {make} {model} radio navigation"},
-    "catalytic converter":  {"cost": 50, "template": "{year} {make} {model} catalytic converter OEM"},
     "A/C compressor":       {"cost": 30, "template": "{year} {make} {model} A/C compressor"},
     "power steering pump":  {"cost": 25, "template": "{year} {make} {model} power steering pump"},
-    "wheels alloy set":     {"cost": 240, "template": "{year} {make} {model} OEM alloy wheels set of 4"},
+    "wheels alloy set":     {"cost": 140, "template": "{year} {make} {model} OEM alloy wheels set of 4"},
     "window regulator":     {"cost": 20, "template": "{year} {make} {model} window regulator"},
     "ignition coil":        {"cost": 15, "template": "{year} {make} {model} ignition coil"},
     "backup camera":        {"cost": 15, "template": "{year} {make} {model} backup camera OEM"},

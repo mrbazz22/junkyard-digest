@@ -17,6 +17,22 @@
       "yard": "Cagle's"
     },
     {
+      "year": "2012",
+      "make": "BUICK",
+      "model": "ENCLAVE",
+      "yard_row": "53",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2013",
+      "make": "BUICK",
+      "model": "ENCLAVE",
+      "yard_row": "53",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
       "year": "2000",
       "make": "BUICK",
       "model": "PARK AVENUE",
@@ -38,6 +54,22 @@
       "model": "EQUINOX",
       "yard_row": "53",
       "arrival_date": "12/15/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2008",
+      "make": "CHEVROLET",
+      "model": "MALIBU",
+      "yard_row": "53",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2004",
+      "make": "CHEVROLET",
+      "model": "IMPALA",
+      "yard_row": "53",
+      "arrival_date": "12/17/2026",
       "yard": "Cagle's"
     },
     {
@@ -89,6 +121,22 @@
       "yard": "Cagle's"
     },
     {
+      "year": "2007",
+      "make": "CHRYSLER",
+      "model": "PT CRUISER",
+      "yard_row": "57",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2008",
+      "make": "CHRYSLER",
+      "model": "TOWN & COUNTRY",
+      "yard_row": "57",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
       "year": "2002",
       "make": "CHRYSLER",
       "model": "SEBRING",
@@ -110,6 +158,22 @@
       "model": "RAM VAN 3500",
       "yard_row": "4",
       "arrival_date": "12/15/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2015",
+      "make": "DODGE",
+      "model": "JOURNEY",
+      "yard_row": "57",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2010",
+      "make": "DODGE",
+      "model": "GRAND CARAVAN",
+      "yard_row": "57",
+      "arrival_date": "12/17/2026",
       "yard": "Cagle's"
     },
     {
@@ -190,6 +254,14 @@
       "model": "TAURUS",
       "yard_row": "19",
       "arrival_date": "12/15/2026",
+      "yard": "Cagle's"
+    },
+    {
+      "year": "2012",
+      "make": "FORD",
+      "model": "FOCUS",
+      "yard_row": "19",
+      "arrival_date": "12/17/2026",
       "yard": "Cagle's"
     },
     {
@@ -385,6 +457,14 @@
       "yard": "Cagle's"
     },
     {
+      "year": "2011",
+      "make": "NISSAN",
+      "model": "ALTIMA",
+      "yard_row": "33",
+      "arrival_date": "12/17/2026",
+      "yard": "Cagle's"
+    },
+    {
       "year": "2004",
       "make": "PONTIAC",
       "model": "GRAND PRIX",
@@ -465,5 +545,5 @@
       "yard": "Cagle's"
     }
   ],
-  "scraped_at": "2026-12-16T04:15:05.135348"
+  "scraped_at": "2026-12-18T00:08:11.404679"
 }
